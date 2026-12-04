@@ -131,6 +131,40 @@ To test subscriptions locally, forward events to the app route:
 stripe listen --forward-to localhost:3000/api/stripe/webhook
 ```
 
+### Running tests
+
+```bash
+npm test          # run once
+npm run test:watch
+```
+
+Tests cover the critical flows: slot availability (`get-available-times`) and the Stripe webhook.
+
+---
+
+## Stripe webhook and idempotency
+
+Stripe delivers events **at least once**: the same event can arrive more than once (retries after a timeout or a non-2xx response), and events are not guaranteed to arrive in order. The handler at `/api/stripe/webhook` is designed around that:
+
+- **Signature first.** The raw body is verified with `stripe.webhooks.constructEvent` and `STRIPE_WEBHOOK_SECRET` before anything is read, so forged or tampered requests never reach the database.
+- **Absolute state, not increments.** Each event sets the user's subscription to a final state instead of changing it relative to the current one:
+
+  | Event | Effect on the user |
+  | --- | --- |
+  | `invoice.paid` | `plan = "essential"`, stores `stripeSubscriptionId` and `stripeCustomerId` |
+  | `customer.subscription.deleted` | clears `plan`, `stripeSubscriptionId` and `stripeCustomerId` |
+
+  Processing the same event twice produces the same row, so retries are safe without a deduplication table.
+- **Fail loudly so Stripe retries.** Missing data (no subscription ID, no `userId` in the subscription metadata) throws, the route answers with a non-2xx status, and Stripe retries the delivery later.
+- **Acknowledge what is not handled.** Other event types return `200 { received: true }`, so Stripe does not keep retrying them.
+
+These rules are covered in `src/app/api/stripe/webhook/route.test.ts`, including a replay of the same `invoice.paid` event.
+
+**Known limitations and next steps**
+
+- Events are not deduplicated by `event.id`. An old `invoice.paid` delivered after `customer.subscription.deleted` would reactivate the plan. Storing processed event IDs with a unique constraint, or checking the subscription status in Stripe before writing, would close that gap.
+- An invalid signature currently surfaces as a 500. Returning 400 would tell Stripe not to retry it.
+
 ---
 
 ## Modules overview
