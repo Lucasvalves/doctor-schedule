@@ -1,4 +1,4 @@
-# Doutor Agenda
+# Dr. Agenda
 
 A SaaS platform that simplifies clinic operations — managing doctors, patients, and appointments in one place, with a dashboard, real availability slots, and Stripe subscriptions.
 
@@ -6,7 +6,7 @@ A SaaS platform that simplifies clinic operations — managing doctors, patients
 
 ## About
 
-Clinics often deal with scattered schedules, manual records, and limited day-to-day visibility. **Doutor Agenda** brings these operations into a single platform: registering professionals and patients, defining specialties and availability, and booking appointments based on real calendar slots.
+Clinics often deal with scattered schedules, manual records, and limited day-to-day visibility. **Dr. Agenda** brings these operations into a single platform: registering professionals and patients, defining specialties and availability, and booking appointments based on real calendar slots.
 
 The goal is to reduce operational friction — less rework, fewer scheduling conflicts, and clearer visibility into who is available, when, and in which specialty — with metrics that help track clinic performance.
 
@@ -14,15 +14,15 @@ The goal is to reduce operational friction — less rework, fewer scheduling con
 
 ## What it offers
 
-| Area | Capability |
-| --- | --- |
-| **Authentication** | Sign-in / sign-up with email and password, Google OAuth, and protected sessions |
-| **Clinic** | Clinic creation and linkage to the authenticated user |
-| **Doctors** | Professional registration with specialty, appointment price, and availability (days and time ranges) |
-| **Patients** | Patient registration with contact details and basic profile data |
-| **Appointments** | Book available slots, list appointments, and cancel when needed |
-| **Dashboard** | Revenue, appointment volume, top doctors/specialties, and charts by date range |
-| **Subscription** | Essential plan via Stripe (Checkout and Customer Portal) |
+| Area               | Capability                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
+| **Authentication** | Sign-in / sign-up with email and password, Google OAuth, and protected sessions                      |
+| **Clinic**         | Clinic creation and linkage to the authenticated user                                                |
+| **Doctors**        | Professional registration with specialty, appointment price, and availability (days and time ranges) |
+| **Patients**       | Patient registration with contact details and basic profile data                                     |
+| **Appointments**   | Book available slots, list appointments, and cancel when needed                                      |
+| **Dashboard**      | Revenue, appointment volume, top doctors/specialties, and charts by date range                       |
+| **Subscription**   | Essential plan via Stripe (Checkout and Customer Portal)                                             |
 
 Typical workflow:
 
@@ -67,16 +67,16 @@ Core entities: `Users`, `Clinics`, `Doctors`, `Patients`, and `Appointments` (pl
 
 ## Stack
 
-| Layer | Technologies |
-| --- | --- |
-| App | Next.js 15 (App Router), React 19, TypeScript |
-| UI | Tailwind CSS, shadcn/ui, Recharts, Lucide |
-| Forms | React Hook Form, Zod, react-number-format |
-| Data | Server Actions (`next-safe-action`), TanStack Query / Table |
-| Auth | Better Auth (email/password + Google) |
-| Database | PostgreSQL, Drizzle ORM |
-| Payments | Stripe (Checkout, Customer Portal, webhooks) |
-| Tooling | ESLint, Prettier, dayjs |
+| Layer    | Technologies                                                |
+| -------- | ----------------------------------------------------------- |
+| App      | Next.js 15 (App Router), React 19, TypeScript               |
+| UI       | Tailwind CSS, shadcn/ui, Recharts, Lucide                   |
+| Forms    | React Hook Form, Zod, react-number-format                   |
+| Data     | Server Actions (`next-safe-action`), TanStack Query / Table |
+| Auth     | Better Auth (email/password + Google)                       |
+| Database | PostgreSQL, Drizzle ORM                                     |
+| Payments | Stripe (Checkout, Customer Portal, webhooks)                |
+| Tooling  | ESLint, Prettier, dayjs                                     |
 
 ---
 
@@ -97,17 +97,17 @@ Copy `.env.exemple` to `.env` and fill in the variables:
 cp .env.exemple .env
 ```
 
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `BETTER_AUTH_SECRET` | Authentication secret |
-| `BETTER_AUTH_URL` | App base URL (e.g. `http://localhost:3000`) |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google login |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` / `STRIPE_SECRET_KEY` | Stripe integration |
-| `STRIPE_ESSENTIAL_PLAN_PRICE_ID` | Essential plan Price ID |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook secret |
-| `NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL` | Customer portal URL |
-| `NEXT_PUBLIC_APP_URL` | Public application URL |
+| Variable                                                   | Purpose                                     |
+| ---------------------------------------------------------- | ------------------------------------------- |
+| `DATABASE_URL`                                             | PostgreSQL connection string                |
+| `BETTER_AUTH_SECRET`                                       | Authentication secret                       |
+| `BETTER_AUTH_URL`                                          | App base URL (e.g. `http://localhost:3000`) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`                | Google login                                |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` / `STRIPE_SECRET_KEY` | Stripe integration                          |
+| `STRIPE_ESSENTIAL_PLAN_PRICE_ID`                           | Essential plan Price ID                     |
+| `STRIPE_WEBHOOK_SECRET`                                    | Stripe webhook secret                       |
+| `NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL`                   | Customer portal URL                         |
+| `NEXT_PUBLIC_APP_URL`                                      | Public application URL                      |
 
 ### Install and run
 
@@ -135,16 +135,16 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook
 
 ## Modules overview
 
-| Route / area | Responsibility |
-| --- | --- |
-| `/authentication` | Sign-in and sign-up |
-| `/clinic-form` | Initial clinic registration |
-| `/dashboard` | Metrics and overview by date range |
-| `/doctors` | Doctor CRUD and availability |
-| `/patients` | Patient CRUD |
-| `/appointments` | Create, list, and delete appointments |
-| `/subscription` | Plan and subscription management |
-| `/new-subscription` | Plan checkout flow |
+| Route / area        | Responsibility                        |
+| ------------------- | ------------------------------------- |
+| `/authentication`   | Sign-in and sign-up                   |
+| `/clinic-form`      | Initial clinic registration           |
+| `/dashboard`        | Metrics and overview by date range    |
+| `/doctors`          | Doctor CRUD and availability          |
+| `/patients`         | Patient CRUD                          |
+| `/appointments`     | Create, list, and delete appointments |
+| `/subscription`     | Plan and subscription management      |
+| `/new-subscription` | Plan checkout flow                    |
 
 Main Server Actions: `create-clinic`, `upsert-doctor`, `upsert-patient`, `add-appointment`, `get-available-times`, `delete-*`, `create-stripe-checkout`.
 
