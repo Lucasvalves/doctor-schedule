@@ -32,8 +32,9 @@ export const GET = async (request: Request) => {
     redirect("/new-subscription");
   }
 
-  const userId = checkoutSession.subscription_data?.metadata?.userId
-    ?? (checkoutSession.subscription as Stripe.Subscription)?.metadata?.userId;
+  // subscription_data não existe no tipo Response — o userId vem da subscription expandida
+  const subscription = checkoutSession.subscription as Stripe.Subscription | null;
+  const userId = subscription?.metadata?.userId;
 
   // Fallback: pega o userId da sessão autenticada atual
   const session = await auth.api.getSession({
@@ -45,8 +46,6 @@ export const GET = async (request: Request) => {
   if (!resolvedUserId) {
     redirect("/authentication");
   }
-
-  const subscription = checkoutSession.subscription as Stripe.Subscription;
 
   // Atualiza plano no banco
   await db
