@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
 import { db } from "@/db";
-import { usersTable } from "@/db/schema";
+import { sessionsTable, usersTable } from "@/db/schema";
 
 export const POST = async (request: Request) => {
   if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -32,14 +32,14 @@ export const POST = async (request: Request) => {
       const { parent, customer } = event.data
         .object as unknown as {
         customer: string;
-        parent:{
+        parent: {
           subscription_details: {
             metadata: {
               userId: string;
             };
             subscription: string;
           };
-        }
+        };
       };
       const subscription = parent.subscription_details.subscription;
       if (!subscription) {
@@ -57,6 +57,12 @@ export const POST = async (request: Request) => {
           plan: "essential",
         })
         .where(eq(usersTable.id, userId));
+
+      // Invalidate cookie cache so the next request re-reads the updated plan
+      await db
+        .delete(sessionsTable)
+        .where(eq(sessionsTable.userId, userId));
+
       break;
     }
     case "customer.subscription.deleted": {
@@ -81,6 +87,11 @@ export const POST = async (request: Request) => {
           plan: null,
         })
         .where(eq(usersTable.id, userId));
+
+      // Invalidate cookie cache so the next request re-reads the removed plan
+      await db
+        .delete(sessionsTable)
+        .where(eq(sessionsTable.userId, userId));
     }
   }
   return NextResponse.json({
