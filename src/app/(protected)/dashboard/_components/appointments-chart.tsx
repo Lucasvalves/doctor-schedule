@@ -50,11 +50,11 @@ const AppointmentsChart = ({
   const chartConfig = {
     appointments: {
       label: "Agendamentos",
-      color: "#0B68F7",
+      color: "#7C3AED",
     },
     revenue: {
       label: "Faturamento",
-      color: "#10B981",
+      color: "#a78bfa",
     },
   } satisfies ChartConfig;
 
